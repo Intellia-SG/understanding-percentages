@@ -43,10 +43,20 @@ const contexts = [
   { unit: 'garden seeds',  descriptor: 'have sprouted',     emoji: '🌱' },
 ];
 
+function nonExactPercentValue(precision) {
+  let v = makePercentValue(1, 99);
+  let guard = 0;
+  while (v % precision === 0 && guard < 20) {
+    v = makePercentValue(1, 99);
+    guard++;
+  }
+  return v;
+}
+
 // Q1: Percent line diagram — round the marked value to the nearest benchmark
 function genQ1(id, diff) {
   const { precision } = setupForDiff(diff);
-  const value = makePercentValue(1, 99);
+  const value = nonExactPercentValue(precision);
   const rounded = roundToBenchmark(value, precision);
   const bounds = benchmarkBounds(value, precision);
   const position = positionBetween(value, bounds.lowerValue, bounds.upperValue);
@@ -68,7 +78,7 @@ function genQ1(id, diff) {
 // Q2: Percent sentence — fill the blank
 function genQ2(id, diff) {
   const { precision } = setupForDiff(diff);
-  const value = makePercentValue(1, 99);
+  const value = nonExactPercentValue(precision);
   const rounded = roundToBenchmark(value, precision);
   const bounds = benchmarkBounds(value, precision);
   const precLabel = PRECISION_NAMES[precision];
@@ -253,14 +263,14 @@ function genQ9(id, diff) {
   const verb = isIncrease ? 'increases' : 'decreases';
   return {
     id, type: 'harder_percent', world: 0, difficulty: diff,
-    value: percent, whole, display: String(result),
+    value: percent, whole, display: `$${result}`,
     questionText: `A price of $${whole} ${verb} by ${percent}%. What is the new price?`,
     visual: 'sentence',
     hint1: `First find ${percent}% of $${whole}: that's $${changeAmt}.`,
     hint2: isIncrease ? `Add $${changeAmt} to $${whole}.` : `Subtract $${changeAmt} from $${whole}.`,
     explanation: `${percent}% of $${whole} is $${changeAmt}, so the new price is $${result}.`,
-    options: numberOptions(result, [whole, changeAmt]),
-    correctAnswer: result,
+    options: numberOptions(result, [whole, changeAmt]).map((v) => `$${v}`),
+    correctAnswer: `$${result}`,
   };
 }
 
@@ -313,7 +323,7 @@ export const BADGE_TESTS = {
   first_percent:   (s) => s.totalScore > 0,
   hot_streak:      (s) => s.maxStreak >= 5,
   grid_star:       (s) => s.simulateDone,
-  percent_pro:     (s) => s.totalQuestions > 0 && s.totalScore / s.totalQuestions >= 0.8,
+  percent_pro:     (s) => s.totalQuestions >= 5 && s.totalScore / s.totalQuestions >= 0.8,
   perfect_percent: (s) => s.worldResults.some((w) => w && w.correct === w.total),
   boss_slayer:     (s) => s.bossWon,
   full_journey:    (s) => s.reflectDone,

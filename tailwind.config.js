@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Fredoka', 'Nunito', 'system-ui', 'sans-serif'],
-        body: ['Nunito', 'system-ui', 'sans-serif'],
+        display: ['"Fredoka One"', 'Fredoka', 'Nunito', 'system-ui', 'sans-serif'],
+        body: ['Nunito', 'Inter', 'system-ui', 'sans-serif'],
       },
     },
   },
