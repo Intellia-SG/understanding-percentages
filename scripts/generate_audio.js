@@ -55,31 +55,59 @@ const VOICE_SETTINGS = {
 const phrases = [
   // WONDER — narrated text is built from each WONDER_QUESTIONS entry
   // (question + subtext), so it always matches the on-screen card exactly.
-  { text: "Hmm, I wonder! A sign says '25% OFF' a $20 toy. How much do you actually save?", style: 'encouragement' },
-  { text: "Percent tells us a part of the price — but what part?", style: 'thinking' },
-  { text: "Hmm, I wonder! In Priya's class, 8 out of 10 students voted for pizza. What percent is that?", style: 'encouragement' },
-  { text: "Percent means 'out of 100' — even when the total isn't 100!", style: 'thinking' },
-  { text: "Hmm, I wonder! A goalie saved 18 out of 20 shots. Is that a good percentage?", style: 'encouragement' },
-  { text: "Percentages help us compare performance fairly!", style: 'thinking' },
-  { text: "Hmm, I wonder! If a glass is 0.5 full, what percent full is that?", style: 'encouragement' },
-  { text: "Decimals and percents are just two ways of writing the same amount!", style: 'thinking' },
-  { text: "Hmm, I wonder! How do we turn a fraction like 3/4 into a percent?", style: 'encouragement' },
-  { text: "Hint: what do 3/4 and 75/100 have in common?", style: 'thinking' },
-  // STORY — The Sticker Sale
-  { text: "Priya's class has a booth at the school fair, selling stickers! They made exactly 100 stickers to sell — a nice round number. By lunchtime, 42 of the 100 stickers are sold. Dev wants to tell everyone how the booth is doing, but saying 42 out of 100 every time feels clunky. Priya wonders... is there a simpler way to describe this amount? Let's help Priya and Dev!", style: 'statement' },
-  { text: "We can use percent! says Priya. Percent means per hundred — it tells us how many out of every 100. Since exactly 42 of the 100 stickers are sold, that's 42 percent. Percent lets us describe and compare parts of a whole using the very same friendly scale of 100, every time. Percent means out of 100!", style: 'statement' },
-  { text: "Dev shows the connection: 42 percent is the same amount as the fraction 42 over 100, and the decimal 0.42. Whether we write it as a fraction, a decimal, or a percent, says Dev, it's still the exact same amount — just written in a different way! Percent, fraction, decimal — same amount!", style: 'statement' },
-  { text: "By the end of the fair, Priya and Dev could describe every booth's sales using percentages. Now let's practice finding percentages of all kinds of amounts. Are you ready? Your turn now!", style: 'celebration' },
-  // SIMULATE
-  { text: "Station one — Percent on the Grid! A line marks a percent between two benchmarks. Tap the benchmark it's closest to. Let's go!", style: 'statement' },
-  { text: "Station two — Percent Grid Spotlight! Look at the shaded grid. Find how many of the 100 squares are shaded. Look carefully!", style: 'statement' },
-  { text: "Final station — Percent It Out! You will see a percent-of-a-number problem to solve. Use the number pad to type your answer. You've got this!", style: 'statement' },
+  { text: "Hmm, I wonder! If 3 out of 4 slices of pizza are gone, what percent of the pizza is left?", style: 'encouragement' },
+  { text: "Every fraction has a matching percent!", style: 'thinking' },
+  { text: "Hmm, I wonder! If a class collects 15 out of 20 cans for their goal, what percent have they collected?", style: 'encouragement' },
+  { text: "Numerator ÷ denominator × 100 = percent!", style: 'thinking' },
+  { text: "Hmm, I wonder! How can turning a fraction into a percent help us compare amounts?", style: 'encouragement' },
+  { text: "Percentages put everything on the same 0–100 scale!", style: 'thinking' },
+  { text: "Hmm, I wonder! If we know a percent, can we always find its matching fraction?", style: 'encouragement' },
+  { text: "Yes — a percent is just a fraction out of 100!", style: 'thinking' },
+  { text: "Hmm, I wonder! What happens when a fraction and a percent land on the same spot on a number line?", style: 'encouragement' },
+  { text: "That means they're equivalent!", style: 'thinking' },
+  // STORY — Zara & Kabir's Canned Food Drive
+  { text: "Zara and Kabir's class set a goal to fill 20 boxes with canned food for the food bank. So far they've filled 15 boxes. Before checking the exact number, Zara wonders... what percent of the goal have they reached?", style: 'statement' },
+  { text: "Ollie the owl swooped in with a trick: divide the part by the whole, then multiply by 100! 15 boxes out of 20 means 15 divided by 20 equals 0.75. Multiply by 100 and you get 75.", style: 'statement' },
+  { text: "Numerator divided by denominator, times 100, gives you the percent! It works for any fraction — and you can go backwards too, from a percent to a fraction. Numerator, divided by denominator, times 100, equals percent!", style: 'statement' },
+  { text: "Zara and Kabir filled in the hallway poster: 75% of the way to their goal! Fractions and percentages — here we come! Your turn now!", style: 'celebration' },
+  // SIMULATE — 3 Stations (A, B, C)
+  { text: "Welcome to Station A, Food and Bake Selector! Select the exact boxes, cupcakes, and juice bottles from the scenes and convert each fraction into a percent.", style: 'statement' },
+  { text: "Welcome to Station B, Measure and Garden Lab! Pour lemonade, plant sunflower plots in the school garden, and charge the classroom tablet while watching the 100-grid update.", style: 'statement' },
+  { text: "Welcome to Station C, Fair Poster Audit! Convert every club's fraction to a percent, simplify 40 percent back to a fraction, and verify the hallway poster.", style: 'statement' },
   // PLAY — Boss Battle
-  { text: "The Boss Battle begins! Answer the questions correctly to defeat the boss and claim your Percent Pro trophy!", style: 'emphasis' },
-  { text: "You defeated the boss! The Golden Percent Trophy is yours!", style: 'celebration' },
-  // INTRO / reserved — not currently narrated on-screen, but pre-generated
-  // for future use (e.g. if IntroScreen narration is wired in later).
-  { text: "Let's explore understanding percentages!", style: 'encouragement' },
+  { text: "The Boss Battle begins! Answer the questions correctly to defeat the boss and claim your Conversion Master trophy!", style: 'emphasis' },
+  { text: "You defeated the boss! The Golden Conversion Trophy is yours!", style: 'celebration' },
+  // INTRO
+  { text: "Let's explore fractions and percentages together!", style: 'encouragement' },
+  // PLAY & REFLECT & STATION FEEDBACK
+  { text: "Choose any of the 10 Play Worlds to convert fractions and percentages!", style: 'encouragement' },
+  { text: "Excellent! You've got it!", style: 'encouragement' },
+  { text: "Brilliant! Keep going!", style: 'encouragement' },
+  { text: "That's exactly right! Well done!", style: 'encouragement' },
+  { text: "Not quite, but good try! Remember: numerator divided by denominator, times 100.", style: 'thinking' },
+  { text: "Almost! Check your numerator and denominator carefully.", style: 'thinking' },
+  { text: "World complete! Great job mastering fractions and percentages!", style: 'celebration' },
+  { text: "Welcome to the Reflect Check-Up! Answer five quick questions to review fractions and percentages.", style: 'statement' },
+  { text: "Reflect complete! Review your key Grade 5 takeaways below.", style: 'celebration' },
+  // Station A prompts & feedback
+  { text: "Tap spaces on the shelf to pack 15 boxes out of 20!", style: 'instruction' },
+  { text: "Tap all 6 Strawberry cupcakes on the 20-cupcake tray!", style: 'instruction' },
+  { text: "Tap all 7 Mango bottles in the 10-bottle cooler!", style: 'instruction' },
+  { text: "Spot on! That fraction converts cleanly to a percentage!", style: 'encouragement' },
+  { text: "Not quite! Check the fraction to percent bridge above.", style: 'thinking' },
+  // Station B prompts & feedback
+  { text: "Use the pour buttons to fill 750 milliliters out of 1,000, then match its percentage!", style: 'instruction' },
+  { text: "Tap soil plots directly on the garden image to plant 16 sunflowers!", style: 'instruction' },
+  { text: "Adjust the charger to 17 out of 20 energy bars, 85 percent, then answer the check!", style: 'instruction' },
+  { text: "750 divided by 1,000 times 100 equals 75 percent!", style: 'encouragement' },
+  { text: "16 twenty-fifths times 4 equals 64 hundredths, or 64 percent!", style: 'encouragement' },
+  { text: "3 twentieths are empty, which equals 15 percent!", style: 'encouragement' },
+  { text: "Not quite! Check the live measurement math box.", style: 'thinking' },
+  // Station C prompts & feedback
+  { text: "Great job! 40 percent simplifies to 2 fifths!", style: 'encouragement' },
+  { text: "Good start! 4 tenths can still be divided by 2.", style: 'thinking' },
+  { text: "Poster verified! Science Fair at 72 percent is ahead of Art Mural at 60 percent by 12 percent!", style: 'celebration' },
+  { text: "Look at the bars on the poster: compare 72 percent and 60 percent.", style: 'thinking' },
 ];
 
 

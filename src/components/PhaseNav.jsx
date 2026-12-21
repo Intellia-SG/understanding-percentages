@@ -5,19 +5,20 @@ export const JOURNEY_ITEMS = [
   { icon: '🤔', label: 'Wonder', phase: 'wonder' },
   { icon: '📖', label: 'Story', phase: 'story' },
   { icon: '🧪', label: 'Simulate', phase: 'simulate' },
-  { icon: '🎮', label: 'Practice', phase: 'play' },
+  { icon: '🎮', label: 'Play', phase: 'play' },
   { icon: '📓', label: 'Reflect', phase: 'reflect' },
 ];
 
 /**
  * Fixed top-centre JourneyBar — supports direct phase switching
  * (clicking any step navigates immediately, not linear-only).
+ * Now also hosts the Home button (before Wonder) and Volume toggle (after Reflect).
  */
 export default function PhaseNav({
   currentPhase,
   onPhaseClick,
   onHome,
-  showHome,
+  showHome = false,
   audioEnabled,
   onToggleAudio,
 }) {
@@ -25,15 +26,17 @@ export default function PhaseNav({
 
   return (
     <nav className="journey-bar" aria-label="Module phase navigation">
+      {/* Home button — immediately before Wonder */}
       {showHome && (
         <button
           className="journey-home-btn"
+          aria-label="Go to home / intro screen"
           onClick={onHome}
-          aria-label="Go to home"
         >
-          <Home size={20} />
+          <Home size={18} />
         </button>
       )}
+
       {JOURNEY_ITEMS.map((item, idx) => (
         <React.Fragment key={item.phase}>
           <button
@@ -48,14 +51,17 @@ export default function PhaseNav({
           {idx < JOURNEY_ITEMS.length - 1 && <span className="journey-connector" aria-hidden="true" />}
         </React.Fragment>
       ))}
-      <button
-        className="journey-volume-btn"
-        onClick={onToggleAudio}
-        aria-label={audioEnabled ? 'Mute narration' : 'Unmute narration'}
-      >
-        {audioEnabled ? <Volume2 size={20} /> : <VolumeX size={20} />}
-      </button>
+
+      {/* Volume toggle — immediately after Reflect */}
+      {onToggleAudio && (
+        <button
+          className="journey-volume-btn"
+          aria-label={audioEnabled ? 'Mute narration' : 'Unmute narration'}
+          onClick={onToggleAudio}
+        >
+          {audioEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
+        </button>
+      )}
     </nav>
   );
 }
-

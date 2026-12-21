@@ -1,37 +1,45 @@
 // src/components/FloatingSymbols.jsx
-import React from 'react';
+import React, { useMemo } from 'react';
 
-export function FloatingSymbols() {
-  const symbols = [
-    { text: '%', top: '12%', left: '6%', size: '30px' },
-    { text: '42%', top: '18%', left: '84%', size: '20px' },
-    { text: '3/4 = 75%', top: '76%', left: '7%', size: '18px' },
-    { text: '0.25', top: '82%', left: '85%', size: '22px' },
-    { text: '100%', top: '45%', left: '92%', size: '22px' },
-    { text: '🎪', top: '24%', left: '48%', size: '22px' },
-    { text: '🏷️', top: '68%', left: '48%', size: '22px' },
-    { text: '🦜', top: '88%', left: '32%', size: '24px' },
-    { text: '⭐', top: '35%', left: '4%', size: '24px' }
-  ];
+export const FLOAT_ITEMS = [
+  '%', '¼', '½', '¾', '15/20', '75%', '50%', '25%', '10%', '100%', '3/5', '60%',
+  '🥫', '🧁', '✨', '🔢', '📏', '🏆', '🦉',
+];
+
+export default function FloatingSymbols({ count = 18 }) {
+  const items = useMemo(
+    () =>
+      Array.from({ length: count }, (_, i) => {
+        const symbol = FLOAT_ITEMS[i % FLOAT_ITEMS.length];
+        return {
+          symbol,
+          left: (i * 5.7 + 3) % 96,
+          top: (i * 11.3 + 5) % 90,
+          delay: (i * 1.1) % 8,
+          duration: 16 + (i % 6) * 2,
+          size: 1.4 + (i % 3) * 0.45,
+        };
+      }),
+    [count]
+  );
 
   return (
-    <div className="floating-bg-container pointer-events-none select-none z-0" aria-hidden="true">
-      {symbols.map((s, idx) => (
+    <div className="floating-bg-container" aria-hidden="true">
+      {items.map((item, idx) => (
         <span
           key={idx}
-          className="floating-bg-item opacity-15 font-mono select-none"
+          className="floating-bg-item"
           style={{
-            top: s.top,
-            left: s.left,
-            fontSize: s.size,
-            animationDelay: `${idx * 2}s`
+            left: `${item.left}%`,
+            top: `${item.top}%`,
+            fontSize: `${item.size}rem`,
+            animationDelay: `${item.delay}s`,
+            animationDuration: `${item.duration}s`,
           }}
         >
-          {s.text}
+          {item.symbol}
         </span>
       ))}
     </div>
   );
 }
-
-export default FloatingSymbols;

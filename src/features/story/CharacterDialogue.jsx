@@ -3,10 +3,10 @@ import React from 'react';
 import { CHARACTERS } from '../../config/characters.config.js';
 
 // Map slide index → character
-const SLIDE_CHARACTERS = ['priya', 'dev', 'priya', 'parrot'];
+const SLIDE_CHARACTERS = ['zara', 'owl', 'owl', 'kabir'];
 
 export default function CharacterDialogue({ slideIndex, text }) {
-  const charKey = SLIDE_CHARACTERS[slideIndex] || 'parrot';
+  const charKey = SLIDE_CHARACTERS[slideIndex] || 'owl';
   const char = CHARACTERS[charKey];
 
   return (

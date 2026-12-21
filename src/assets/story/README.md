@@ -1,16 +1,15 @@
-# Story slide images
+# Drop story slide images here
 
-Drop 4 illustrations here, named exactly:
+Replace these 4 placeholder files with your generated artwork.
+File names must stay exactly as below (StoryPhase.jsx imports them directly):
 
-  1.png   — The Sticker Sale (a fair booth with 100 stickers, 42 sold)
-  2.png   — Percent to the Rescue! (Priya explaining "percent = per hundred")
-  3.png   — Percent, Fractions, and Decimals (Dev showing 42% = 42/100 = 0.42)
-  4.png   — Ready to Percent! (posting each booth's percent sold on a board)
+  1.png   — Slide 1: Zara & Kabir looking at their class's canned-food-drive collection boxes
+  2.png   — Slide 2: Ollie the owl showing the "divide, then × 100" percent trick
+  3.png   — Slide 3: The Numerator ÷ Denominator × 100 = Percent secret revealed
+  4.png   — Slide 4: Zara & Kabir celebrating in front of a completed 75%-filled hallway poster
 
-Recommended size: 1600 x 640 px (landscape, ~2.5:1 aspect ratio), PNG.
-This matches the reference module's story images and the CSS container,
-which displays them at up to 660px wide x 210px tall with object-fit: cover
-(the ratio stays consistent as the box shrinks on smaller screens).
+Recommended size: 1600 x 420 px, landscape, object-fit: cover
+(this matches the reference module's own image spec exactly)
 
-Until you add real artwork, placeholder images ship in this folder so the
-module works out of the box.
+If a file is missing or fails to load, the app gracefully falls back
+to an "Image coming soon" placeholder — it will never crash the build.

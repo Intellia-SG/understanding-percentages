@@ -1,30 +1,30 @@
 // src/config/characters.config.js
 export const CHARACTERS = {
-  priya: {
-    name: 'Priya',
-    role: 'Fair booth organizer — curious and resourceful',
-    emoji: '🙋‍♀️',
+  zara: {
+    name: 'Zara',
+    role: 'Food drive organiser — curious and resourceful',
+    emoji: '🧑‍🍳',
     colour: '#ff8a50', // orange
-    mascotEmoji: '🎪',
+    mascotEmoji: '🧮',
   },
-  dev: {
-    name: 'Dev',
-    role: "Priya's friend — sharp with numbers",
+  kabir: {
+    name: 'Kabir',
+    role: "Zara's friend — sharp with percentages",
     emoji: '🧑',
     colour: '#9c7fd8', // purple
-    mascotEmoji: '🏷️',
+    mascotEmoji: '%',
   },
-  parrot: {
-    name: 'Percy',
+  owl: {
+    name: 'Ollie',
     role: 'Class mascot — wise and encouraging',
-    emoji: '🦜',
+    emoji: '🦉',
     colour: '#ffc107', // gold
-    mascotEmoji: '🦜',
+    mascotEmoji: '🦉',
   },
 };
 
 // Mascot used throughout the module
 export const MASCOT = {
-  name: 'Percy',
-  emoji: '🦜',
+  name: 'Ollie',
+  emoji: '🦉',
 };
